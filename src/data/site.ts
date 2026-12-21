@@ -14,3 +14,10 @@ export const siteConfig = {
     ],
 } as const;
 
+export const primaryNav = [ 
+    {label: "SWE Projects", to: "/swe"},
+    {label: "Data Science/ML Projects", to: "/ds-ml"},
+    {label: "Physics", to: "/phys"},
+    {label: "About", to: "/about"},
+    {label: "Contact", to: "/#contact"},
+] as const;
