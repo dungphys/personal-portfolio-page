@@ -1,0 +1,16 @@
+
+export const siteConfig = {
+    name: "Anh Dung Le",
+    firstName: "Anh Dung",
+    role: "Software Engineering - Machine Learning/AI - Data Science",
+    description: "Portfolio of Anh Dung Le - turning open questions into clear solutions.",
+    email: "anh.d.le@outlook.com",
+    location: "Finland",
+    availability: "Open to projects & conversations - Open to work",
+    url: "https://adl.example",
+    socials: [
+        {label: "GitHub", url: "https://github.com/dungphys"},
+        {label: "LinkedIn", url: "https://www.linkedin.com/in/anh-d-le/"},
+    ],
+} as const;
+
