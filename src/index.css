@@ -1,1 +1,41 @@
+:root {
+  --paper: #f3eee4;  /*page background*/
+  --paper-raised: #fbf8f1; /*cards*/
+  --ink: #14231e; /*main text color*/
+  --ink-soft: #3f4e49; /*secondary text color*/
+  --coral: #e85d3a; /*primary accent*/
+  --coral-ink: #b13a1c; /*small text color on paper*/
+  --forest: #153a33; /*deep green sections*/
+  --lime: #c6dc73; /*highlight accent*/
+  --gold: #e8b45a; /*secondary accent*/
+  --line: rgba(20,35,30,0.14); /*hairline borders*/
+  --font-display: 'Fraunces Variable', Georgia, serif; /* for headlines*/
+  --font-sans: 'Manrope Variable', system-ui, sans-serif; /*body text*/
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace; /*labels*/
+  /*corner rounding*/
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+}
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+}
+
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+
 
