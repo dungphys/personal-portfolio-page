@@ -7,8 +7,8 @@ function Header() {
             <div className='site-header-inner'>
                 <Link to='/' className='brand' aria-label={`${siteConfig.name} - home`}>
                     <span className='brand-mark' aria-hidden="true">
-                        ADL
-                    </span>
+                        ADL &nbsp;
+                    </span>               
                     <span className='brand-name'>
                         {siteConfig.name}
                     </span>
