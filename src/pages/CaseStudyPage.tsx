@@ -11,7 +11,7 @@ export default function CaseStudyPage() {
   const next = getNextProject(project.slug)
 
   return (
-    <main>
+    <>
       <nav className="breadcrumb" aria-label="Breadcrumb">
         <Link to="/">Home</Link>
         <span aria-hidden="true"> / </span>
@@ -55,6 +55,6 @@ export default function CaseStudyPage() {
       {next && (
         <Link to={`/projects/${next.slug}`}>Next: {next.title}</Link>
       )}
-    </main>
+    </>
   )
 }

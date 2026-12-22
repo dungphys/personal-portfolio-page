@@ -7,7 +7,7 @@ function TrackPage({ track }: { track: Track }) {
     const items = getProjectsByTrack(track)
 
     return (
-        <main>
+        <>
             <p>{meta.shortLabel}</p>
             <h1>{meta.label}</h1>
             <p>{meta.blurb}</p>
@@ -19,7 +19,7 @@ function TrackPage({ track }: { track: Track }) {
                 </li>
             ))}
             </ul>
-        </main>
+        </>
     )
 }
 export default TrackPage

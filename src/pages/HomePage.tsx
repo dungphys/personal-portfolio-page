@@ -4,7 +4,7 @@ import { getFeaturedProjects, TRACKS } from '../data/projects'
 
 export default function HomePage() {
   return (
-    <main>
+    <>
       <h1>{siteConfig.name}</h1>
       <p>{siteConfig.role}</p>
 
@@ -29,6 +29,6 @@ export default function HomePage() {
       <p>
         <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
       </p>
-    </main>
+    </>
   )
 }
