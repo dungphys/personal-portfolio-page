@@ -2,6 +2,7 @@
 export const siteConfig = {
     name: "Anh Dung Le",
     firstName: "Anh Dung",
+    lastName: "Le",
     firstRole: "Software Engineering",
     secondRole: "Machine Learning/AI",
     thirdRole: "Data Science",
