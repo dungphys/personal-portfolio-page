@@ -7,7 +7,7 @@ function Footer() {
             <div className='site-footer-inner'>
                 <p className='site-footer-name'> {siteConfig.name} </p>
                 <p>{siteConfig.role}</p>
-                <a href={`mailto:${siteConfig.email}`}> </a>
+                <a href={`mailto:${siteConfig.email}`}> {siteConfig.email} </a>
 
                 <ul className='site-footer-social'>
                     {siteConfig.socials.map((social) => (
@@ -17,8 +17,8 @@ function Footer() {
                     ))}
                 </ul>
                 
-                <p className='site-config-legal'>
-                    &copy; {year} {siteConfig.name} &dot; {siteConfig.location}
+                <p className='site-footer-legal'>
+                    &copy; {year} {siteConfig.name} - {siteConfig.location}
                 </p>
             </div>
         </footer>
