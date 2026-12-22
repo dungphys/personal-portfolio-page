@@ -1,0 +1,107 @@
+/* Reset: predictable sizing for every element */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    /*stop iOS Safari inflating type in landscape*/
+    -webkit-text-size-adjust: 100%;
+    /*anchor targets stop below the sticky header instead of under it*/
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at 8% 2%, rgba(232, 93, 58, 0.08), transparent 24rem),
+        radial-gradient(circle at 94% 14%, rgba(198, 220, 115, 0.16), transparent 28rem),
+        var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/*headings*/
+h1, h2, h3, h4 {
+    margin: 0 0 0.6em;
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+/*body: capped at ~70 chars per line for readability*/
+p {
+    margin: 0 0 1rem;
+    max-width: 70ch;
+}
+
+/*links color and text*/
+a {
+    color: var(--coral-ink);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+}
+a:hover { color: var(--coral); }
+
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--coral);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: var(--lime);
+    color: var(--ink);
+}
+
+/* Shared small label */
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    color: var(--ink-faint);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 550;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.eyebrow--light {
+    color: rgba(252, 249, 243, 0.62);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+

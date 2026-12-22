@@ -1,0 +1,42 @@
+/*
+*Design tokens. 
+*Components and pages should use var(--…) instead of raw values 
+*/
+:root {
+    /*surfaces*/
+    --paper: #f4efe5;  /*page background*/
+    --paper-raised: #fcf9f3; /*raised cards*/
+    --paper-soft: #ebe3d4; /*for illustration backgrounds*/
+    /*ink*/
+    --ink: #12231d;
+    --ink-soft: #44534d;
+    --ink-faint: #6d7973;  /*for metadata*/
+    /*accents*/
+    --coral: #e85d3a; /*primary accent*/
+    --coral-ink: #a83a1d; /*small text color on paper*/
+    --forest: #153a33; /*deep green sections*/
+    --forest-deep: #0d2822; /*for dark panels*/
+    --lime: #c6dc73; /*highlight accent*/
+    --gold: #e8b45a; /*secondary accent*/
+    /*lines*/
+    --line: rgba(20,35,30,0.14); /*hairline borders*/
+    --line-strong: rgba(18, 35, 29, 0.24);
+    --shadow-soft: 0 24px 60px -36px rgba(18, 35, 29, 0.42);
+    --shadow-card: 0 32px 80px -40px rgba(18, 35, 29, 0.5);
+    /*type*/
+    --font-display: 'Fraunces Variable', Georgia, serif; /* for headlines*/
+    --font-sans: 'Manrope Variable', system-ui, sans-serif; /*body text*/
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace; /*labels*/
+    /*corner rounding*/
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 28px;
+    --radius-pill: 999px;
+    /*layout*/
+    --page-max: 1180px; /*max content width*/
+    --header-height: 78px; 
+    --gutter: clamp(1.25rem, 4vw, 3.25rem); /*side padding*/
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

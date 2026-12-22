@@ -1,0 +1,251 @@
+
+/* Page frame: centred column with gutters; flex: 1 keeps the footer down */
+main {
+    flex: 1;
+    width: min(var(--page-max), calc(100% - 2 * var(--gutter)));
+    margin-inline: auto;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5rem);
+}
+
+/* The skip link focuses <main> via tabIndex={-1}; no outline needed on a whole region */
+main:focus { outline: none; }
+
+/* Skip link: parked above the viewport until it receives keyboard focus */
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    padding: 0.6rem 1rem;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus { transform: none; }
+
+/* Header: sticky at the top; z-index 50 sits above page content but below the skip link */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+}
+
+.site-header-inner {
+    width: min(var(--page-max), calc(100% - 2 * var(--gutter)));
+    margin-inline: auto;
+    min-height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;; /* change to e.g. 0.75rem if you want a slight breathing room, or keep 0 for flush */
+}
+
+/* Brand: mark + name link back to the home page */
+.brand {
+    display: inline-flex;
+    align-items: center;
+    color: var(--ink);
+    text-decoration: none;
+    margin: 0;
+    padding: 0;
+}
+
+.brand-mark {
+    display: inline-flex;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    /*background: var(--forest);*/
+    color: var(--lime);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+    overflow: hidden;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+.brand-mark img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.brand-mark a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+
+
+.brand-name {
+    display: flex;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    gap:0;
+}
+
+
+/* Primary nav — mono uppercase tabs; active route is underlined in coral */
+.site-nav ul {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 1.5vw, 1.4rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-nav a {
+    display: inline-block;
+    padding-block: 0.3rem;
+    border-bottom: 1px solid transparent;
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.site-nav a:hover { color: var(--ink); }
+
+/* NavLink adds this class automatically for the matching route */
+.site-nav a.active {
+    color: var(--coral-ink);
+    border-bottom-color: currentColor;
+}
+
+
+/*body*/
+
+.roles {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    
+}
+
+.roles .role-button {
+    display: inline-flex;
+    place-items: center;
+    justify-content: center;
+    width: 150px;
+    height: 30px;
+    border-radius: 12%;
+    background-color: var(--ink);
+    color: var(--lime);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+/* Footer: raised surface separated by a hairline */
+.site-footer {
+    border-top: 1px solid var(--line);
+    background: var(--paper-raised);
+}
+
+.site-footer-inner {
+    width: min(var(--page-max), calc(100% - 2 * var(--gutter)));
+    margin-inline: auto;
+    padding-block: clamp(2rem, 5vw, 3rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.site-footer-name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+.site-footer-role {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+}
+
+.site-footer-email {
+    align-self: flex-start;
+    margin-top: 0.4rem;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+}
+
+.site-footer-email:hover {
+    color: var(--coral-ink);
+    border-bottom-color: currentColor;
+}
+
+.site-footer-social {
+    display: flex;
+    gap: 1.25rem;
+    margin: 0.85rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-footer-social a {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+/* Legal line — full-width divider above it, mono meta treatment */
+.site-footer-legal {
+    margin: 1.5rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Small screens — stack brand above nav and let tabs wrap.
+   Temporary: the real mobile menu button replaces this in the next step. */
+@media (max-width: 760px) {
+    .site-header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.55rem;
+        padding-block: 0.9rem;
+    }
+
+    .site-nav ul {
+        flex-wrap: wrap;
+        gap: 0.4rem 1rem;
+    }
+
+    .site-nav a { font-size: 0.62rem; }
+    .brand-name { font-size: 1rem; }
+}
