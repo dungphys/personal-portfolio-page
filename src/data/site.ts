@@ -2,7 +2,9 @@
 export const siteConfig = {
     name: "Anh Dung Le",
     firstName: "Anh Dung",
-    role: "Software Engineering - Machine Learning/AI - Data Science",
+    firstRole: "Software Engineering",
+    secondRole: "Machine Learning/AI",
+    thirdRole: "Data Science",
     description: "Portfolio of Anh Dung Le - turning open questions into clear solutions.",
     email: "anh.d.le@outlook.com",
     location: "Finland",
