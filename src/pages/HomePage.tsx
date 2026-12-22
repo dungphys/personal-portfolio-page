@@ -6,8 +6,20 @@ export default function HomePage() {
   return (
     <>
       <h1>{siteConfig.name}</h1>
-      <p>{siteConfig.role}</p>
-
+      <div className='roles'>
+        <button className='role-button'> 
+          {siteConfig.firstRole} 
+        </button>
+        
+        <button className='role-button'> 
+          {siteConfig.secondRole} 
+        </button>
+        
+        <button className='role-button'> 
+          {siteConfig.thirdRole} 
+        </button>
+      </div>
+      
       <h2>Tracks</h2>
       <ul>
         {TRACKS.map((track) => (
@@ -26,9 +38,6 @@ export default function HomePage() {
         ))}
       </ul>
 
-      <p>
-        <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
-      </p>
     </>
   )
 }
