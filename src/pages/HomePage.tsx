@@ -1,14 +1,32 @@
-import { Link } from 'react-router-dom'
-import { siteConfig } from '../data/site'
-import { ArrowDownSquareIcon, ArrowUpRightSquareIcon, MapPin } from 'lucide-react';
-import { getFeaturedProjects, TRACKS } from '../data/projects'
+import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import { siteConfig } from '../data/site';
+import { ArrowDownSquareIcon, ArrowUpRightIcon, ArrowUpRightSquareIcon, MapPin } from 'lucide-react';
+import { TRACKS, getProjectsByTrack } from '../data/projects';
 
 const roles = [siteConfig.firstRole, siteConfig.secondRole, siteConfig.thirdRole];
 const initials = siteConfig.name.split(' ').map((part)=>part[0]).join("");
 const lastName = siteConfig.lastName;
 const availabilityShort =
-  siteConfig.availability.split(' - ').at(-1) ?? siteConfig.availability
+  siteConfig.availability.split(' - ').at(-1) ?? siteConfig.availability;
 
+function SectionHead(
+  {eyebrow, title, meta}: {
+    eyebrow: string,
+    title: ReactNode,
+    meta: string,
+  }
+) {
+  return (
+    <div className='section-head'>
+      <div className='section-head-head'>
+        <p className='section-eyebrow'>{eyebrow}</p>
+        <h2 className='section-head-title'>{title}</h2>
+      </div>
+      <span className='section-head-meta'>{meta}</span>
+    </div>
+  )
+}
 
 function HomePage() {
   return (
@@ -86,31 +104,33 @@ function HomePage() {
         </aside>
       </section>
       
-      {/* Temporary preview — replaced in Steps 5 and 6 */}
-      <section className='home-preview' id='tracks' aria-label='Tracks preview'>
-        <h2>Tracks</h2>
-        <ul>
-          {TRACKS.map((track) => (
-            <li key={track.id}>
-              <Link to={track.path}>{track.label}</Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <section className='sections' id='tracks' aria-label='Tracks'>
+        <SectionHead
+          eyebrow='03 Tracks'
+          title={
+            <>
+              Three lenses, one way of working 
+            </>
+          }
+          meta = {`Finding solutions for figured-out or given problems`}
+        />
+        <div className='track-grid'>
+          {TRACKS.map((track, index) => {
+            const count = getProjectsByTrack(track.id).length
 
-      <section className='home-preview' id='featured' aria-label='Featured work preview'>
-        <h2>Featured work</h2>
-        <ul>
-          {getFeaturedProjects().map((project) => (
-            <li key={project.slug}>
-              <Link to={`/projects/${project.slug}`}>{project.title}</Link>
-            </li>
-          ))}
-        </ul>
-
-        <p>
-          <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
-        </p>
+            return (
+              <Link className='track-card' key={track.id} to={track.path}>
+                <span className='track-card-num'>0{index + 1}</span>
+                <h3>{track.label}</h3>
+                <p>{track.blurb}</p>
+                <span className='track-card-meta'>
+                  {count} project{count === 1 ? '' : 's'}
+                  <ArrowUpRightIcon aria-hidden='true' />
+                </span>
+              </Link>
+            )
+          })}
+        </div>
       </section>
 
     </>
