@@ -440,26 +440,3 @@ main:focus {
         gap: 0.1rem 1rem;
     }
 }
-
-/* Temporary: keeps the current home role buttons tidy until Step 4 */
-.roles {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.35rem;
-}
-
-.roles .role-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2rem;
-    padding: 0.35rem 0.7rem;
-    border: 0;
-    border-radius: var(--radius-pill);
-    background: var(--ink);
-    color: var(--lime);
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    font-weight: 700;
-}
