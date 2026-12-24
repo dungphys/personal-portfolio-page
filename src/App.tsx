@@ -17,7 +17,7 @@ function App() {
         <Route path="/ds-ml" element={<TrackPage track="ds-ml" />} />
         <Route path="/phys" element={<TrackPage track="physics" />} />
         <Route path="/projects/:slug" element={<CaseStudyPage />} />
-        <Route path="/about" element={<AboutPage />} />
+        <Route path="/fav-corner" element={<AboutPage />} />
         <Route path="*" element={<NotFoundPage />} />
         </Route>
     </Routes>
