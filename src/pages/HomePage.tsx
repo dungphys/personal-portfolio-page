@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { siteConfig } from '../data/site';
-import { ArrowDownSquareIcon, ArrowUpRightIcon, ArrowUpRightSquareIcon, MapPin } from 'lucide-react';
+import { ArrowUpRightIcon, MapPin } from 'lucide-react';
 import { TRACKS, getProjectsByTrack } from '../data/projects';
+import FieldBook from '../components/FieldBook.tsx';
 
 const roles = [siteConfig.firstRole, siteConfig.secondRole, siteConfig.thirdRole];
-const initials = siteConfig.name.split(' ').map((part)=>part[0]).join("");
 const lastName = siteConfig.lastName;
 const availabilityShort =
   siteConfig.availability.split(' - ').at(-1) ?? siteConfig.availability;
@@ -20,7 +20,7 @@ function SectionHead(
   return (
     <div className='section-head'>
       <div className='section-head-head'>
-        <p className='section-eyebrow'>{eyebrow}</p>
+        <p className='eyebrow'>{eyebrow}</p>
         <h2 className='section-head-title'>{title}</h2>
       </div>
       <span className='section-head-meta'>{meta}</span>
@@ -52,16 +52,7 @@ function HomePage() {
               </span>
             ))}
           </div>
-          <div className='actions'>
-            <a href='#featured' className='button button--primary'>
-              Explore selected work
-              <ArrowDownSquareIcon aria-hidden='true' />
-            </a>
-            <a href={`mailto:${siteConfig.email}`} className='button button--ghost'>
-              Get in touch
-              <ArrowUpRightSquareIcon aria-hidden='true' />
-            </a>
-          </div>
+          
 
           <div className='my-meta'>
             <span>
@@ -75,43 +66,13 @@ function HomePage() {
           </div>
         </div>
 
-        <aside className='my-card' aria-label='At a glance'>
-          <div className='my-card-head'>
-            <span>Field notes</span>
-            <span>Nº 01</span>
-          </div>
-
-          <div className='my-monogram' aria-hidden='true'>
-            {initials}
-          </div>
-
-          <div className='my-card-body'>
-            <p className='my-card-kicker'>Focus areas</p>
-            <ul>
-              {TRACKS.map((track, index) => (
-                <li key={track.id}>
-                  <span>{track.shortLabel}</span>
-                  <span>{String(index + 1).padStart(2, '0')}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className='my-card-foot'>
-            <span>{siteConfig.location}</span>
-            <span>Software · Data · Physics</span>
-          </div>
-        </aside>
+        <FieldBook />
       </section>
       
-      <section className='sections' id='tracks' aria-label='Tracks'>
+      <section className='section' id='tracks' aria-label='Tracks'>
         <SectionHead
           eyebrow='03 Tracks'
-          title={
-            <>
-              Three lenses, one way of working 
-            </>
-          }
+          title='Three lenses, one way of working'
           meta = {`Finding solutions for figured-out or given problems`}
         />
         <div className='track-grid'>
