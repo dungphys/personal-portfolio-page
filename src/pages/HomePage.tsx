@@ -72,8 +72,8 @@ function HomePage() {
       <section className='section' id='tracks' aria-label='Tracks'>
         <SectionHead
           eyebrow='03 Tracks'
-          title='Three lenses, one way of working'
-          meta = {`Finding solutions for figured-out or given problems`}
+          title='Three frameworks, one way of working'
+          meta = {`Developing solutions for specified or diagnosed problems`}
         />
         <div className='track-grid'>
           {TRACKS.map((track, index) => {

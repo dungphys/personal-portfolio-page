@@ -635,9 +635,9 @@
 }
 
 .section-head-title {
-    max-width: 45ch;
+    max-width: 80ch;
     margin: 0.7rem 0 0;
-    font-size: clamp(2.0rem, 3.3vw, 3.8rem);
+    font-size: clamp(1.4rem, 2.7vw, 3.8rem);
     font-weight: 500;
     line-height: 0.98;
     letter-spacing: -0.045em;
