@@ -373,19 +373,7 @@ export const getTrack = (id: Track): TrackMeta => {
 }
 /** get projects by track */
 export const getProjectsByTrack = (track: Track): Project[] => projects.filter((project) => project.track === track);
-/** project lookup */
-export const getProjectBySlug = (slug: string): Project | undefined => projects.find((project) => project.slug === slug);
 /** home page grid */
 /** Home-page grid. Keep exactly four featured projects. */
 export const getFeaturedProjects = (): Project[] =>
     projects.filter((project) => project.featured);
-
-/** Next project within the same track, wrapping last → first. */
-export const getNextProject = (slug: string): Project | undefined => {
-    const current = getProjectBySlug(slug);
-    if (!current) return undefined;
-    const siblings = getProjectsByTrack(current.track);
-    if (siblings.length < 2) return undefined;
-    const index = siblings.findIndex((project) => project.slug === slug);
-    return siblings[(index + 1) % siblings.length];
-}
