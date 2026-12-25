@@ -92,32 +92,7 @@ src/
 The build output in `dist/` is fully static.
 Because the app uses `BrowserRouter`, the host must rewrite unknown paths to `index.html` so direct visits or refreshes on routes like `/about` or `/swe` work.
 
-### Netlify
-
-1. Add a SPA redirect file at `public/_redirects`:
-
-   ```txt
-   /* /index.html 200
-   ```
-
-2. Push the repository to GitHub.
-3. In Netlify, on the **Apps** dashboard choose **Import from Git** connect GitHub, and select this repository.
-4. Set:
-   - **Build command:** `npm run build`
-   - **Publish directory:** `dist`
-5. Deploy. Every push to `main` redeploys automatically.
-
-To verify locally before deploying:
-
-```bash
-npm run build
-npm run preview
-```
-
-### Other static hosts
-
-- **Vercel:** import the repo (Vite preset), build `npm run build`, output `dist`, and add a rewrite from `/(.*)` to `/index.html`.
-- **Cloudflare Pages:** build `npm run build`, output `dist`; the same `public/_redirects` file works.
+App is deployed on Netlify. 
 
 ## License
 
