@@ -60,7 +60,7 @@ src/
 │   └── FieldBook.tsx       # Flip-book experience/education card
 ├── data/
 │   ├── site.ts             # Name, roles, email, location, availability, nav, socials
-│   ├── projects.ts         # Tracks and projects (external links live here)
+│   ├── projects.ts         # Tracks and projects
 │   ├── cv.ts               # Flip-book experience and education entries
 │   └── favorites.ts        # Favorites Corner categories and cards
 ├── pages/
@@ -70,13 +70,13 @@ src/
 │   ├── AboutPage.tsx
 │   └── NotFoundPage.tsx
 └── styles/
-    ├── root.css            # Design tokens (colors, shadows, easing, radii)
+    ├── root.css            # Design tokens
     ├── base.css            # Reset and base typography
     ├── layout.css          # Header, footer, page shell
     ├── home.css            # Hero, flip book, sections, track cards
     ├── tracks.css          # Track hero and project cards
     ├── favorites.css       # Favorites Corner
-    └── about.css           # About page prose
+    └── about.css           # About page
 ```
 
 ## Editing content
@@ -84,13 +84,12 @@ src/
 - **Name, role, email, location, socials, navigation:** `src/data/site.ts`
 - **Tracks and projects:** `src/data/projects.ts`
 - **Experience and education (flip book):** `src/data/cv.ts`
-- **Favorites Corner:** `src/data/favorites.ts` — `note` fields may contain HTML links (rendered with `dangerouslySetInnerHTML`)
+- **Favorites Corner:** `src/data/favorites.ts`
 - **Styling:** CSS custom properties in `src/styles/*.css`
 
 ## Deployment
 
-The build output in `dist/` is fully static. No server or Docker is required.
-
+The build output in `dist/` is fully static.
 Because the app uses `BrowserRouter`, the host must rewrite unknown paths to `index.html` so direct visits or refreshes on routes like `/about` or `/swe` work.
 
 ### Netlify
