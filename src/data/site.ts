@@ -23,5 +23,5 @@ export const primaryNav = [
     {label: "Data & ML", to: "/ds-ml"},
     {label: "Physics", to: "/phys"},
     {label: "Favorites Corner", to: "/fav-corner"},
-    {label: "Contact", to: "/#contact"},
+    {label: "About", to: "/about"},
 ] as const;

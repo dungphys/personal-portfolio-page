@@ -1,0 +1,60 @@
+/* ---------- About page ---------- */
+
+.about-page {
+    max-width: 46rem;
+}
+
+.about-page .eyebrow {
+    margin-bottom: 1rem;
+}
+
+.about-title {
+    margin: 0 0 1.75rem;
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    font-variation-settings:
+        'opsz' 144,
+        'SOFT' 28,
+        'WONK' 1;
+}
+
+.about-prose {
+    display: grid;
+    gap: 1.15rem;
+}
+
+.about-prose p {
+    max-width: 65ch;
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: clamp(1.02rem, 1.3vw, 1.16rem);
+    line-height: 1.75;
+}
+
+.about-contact {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+}
+
+.about-prose .about-contact a {
+    color: var(--coral-ink);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+}
+
+.about-prose .about-contact a:hover {
+    color: var(--coral);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+@media (max-width: 760px) {
+    .about-title {
+        font-size: clamp(2.2rem, 10vw, 3.2rem);
+    }
+}
