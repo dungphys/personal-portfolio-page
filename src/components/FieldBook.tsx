@@ -46,7 +46,7 @@ function Cover() {
                     {initials}
                 </span>
                 {/* &bull; is the HTML entity for a bullet character: "•". */}
-                <span className="book-cover-sub"> Experiences &bull; Education </span>
+                <span className="book-cover-sub"> Experience &bull; Education </span>
             </div>
             {/***/}
             {/* Bottom strip: where I live on the left, "Open book" hint on the right. */}
@@ -69,7 +69,7 @@ function ExperiencePage() {
         <article className="book-page">
             {/* Running header: page label on the left, empty span reserved for the issue number. */}
             <header className="book-page-head">
-                <span> Page 01 - Experiences </span>
+                <span> Page 01 - Experience </span>
                 <span></span>
             </header>
             {/* h3, not h1: the page sits inside the home hero, where h1 is the person's name. */}
@@ -96,7 +96,7 @@ function ExperiencePage() {
             {/* Footer: current page number and a hint that flipping works.
                 `sheetCount` includes the cover, so it inserts the current total dynamically. */}
             <footer className="book-page-foot">
-                <span> 01 / {pages.length} </span>
+                <span> 01 / {String(pages.length).padStart(2, '0')} </span>
                 <span> Turn the page </span>
             </footer>
         </article>
@@ -130,7 +130,7 @@ function EducationPage() {
             </ol>
             {/* Footer page counter; the hard-coded "02 / 03" should match sheetCount. */}
             <footer className="book-page-foot">
-                <span> 02 / {pages.length} </span>
+                <span> 02 / {String(pages.length).padStart(2, '0')} </span>
                 <span> Turn the page </span>
             </footer>
         </article>
