@@ -1,19 +1,20 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRightSquareIcon } from 'lucide-react';
+import { ArrowUpRightSquareIcon, Mail } from 'lucide-react';
 import { primaryNav, siteConfig } from '../data/site.ts'
 
+const year = new Date().getFullYear();
+
 function Footer() {
-    const year = new Date().getFullYear();
     return (
         <footer className='site-footer'>
             <div className='site-footer-inner'>
                 <div className='site-footer-top'>
                     <div className='site-footer-brand'>
                         <p className='site-footer-name'> 
-                            {siteConfig.name} <span></span> 
+                            {siteConfig.name} 
                         </p>
                         <p className='site-footer-role'>
-                            {siteConfig.firstRole} - {siteConfig.secondRole} - {siteConfig.thirdRole}
+                            {siteConfig.firstRole} &bull; {siteConfig.secondRole} &bull;  {siteConfig.thirdRole}
                         </p>
                         <p className='site-footer-note'>{siteConfig.availability}</p>
                     </div>
@@ -31,7 +32,7 @@ function Footer() {
                         </div>
 
                         <div>
-                            <p className='site-footer-heading'>Social</p>
+                            <p className='site-footer-heading'> Connect </p>
                             <ul>
                                 {siteConfig.socials.map((social) => (
                                     <li key={social.label}>
@@ -41,14 +42,19 @@ function Footer() {
                                         </a>
                                     </li>
                                 ))}
+                                <li>
+                                    <a href={`mailto:${siteConfig.email}`}>
+                                    Email
+                                    <Mail aria-hidden='true' />
+                                    </a>
+        </li>
                             </ul>
                         </div>
                     </div>
                 </div>
 
                 <div className='site-footer-bottom'>
-                    <p>&copy; {year} {siteConfig.name} · {siteConfig.location}</p>
-                    <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+                    <p>&copy; {year} · {siteConfig.location}</p>
                 </div>
             </div>
         </footer>
