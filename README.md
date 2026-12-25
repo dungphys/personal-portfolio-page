@@ -101,7 +101,7 @@ Because the app uses `BrowserRouter`, the host must rewrite unknown paths to `in
    ```
 
 2. Push the repository to GitHub.
-3. In Netlify, choose **Add new site → Import an existing project** and select this repository.
+3. In Netlify, on the **Apps** dashboard choose **Import from Git** connect GitHub, and select this repository.
 4. Set:
    - **Build command:** `npm run build`
    - **Publish directory:** `dist`
