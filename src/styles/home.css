@@ -576,7 +576,7 @@
 
 @media (max-width: 640px) {
     .my-title {
-        font-size: clamp(3.35rem, 18vw, 5.2rem);
+        font-size: clamp(2.8rem, 15vw, 5rem);
     }
 
     .actions .button {

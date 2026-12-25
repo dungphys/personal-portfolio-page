@@ -6,7 +6,6 @@ import { TRACKS, getProjectsByTrack } from '../data/projects';
 import FieldBook from '../components/FieldBook.tsx';
 
 const roles = [siteConfig.firstRole, siteConfig.secondRole, siteConfig.thirdRole];
-const lastName = siteConfig.lastName;
 const availabilityShort =
   siteConfig.availability.split(' - ').at(-1) ?? siteConfig.availability;
 
@@ -35,12 +34,12 @@ function HomePage() {
         <div>
           <p className='eyebrow'>
             <span className='eyebrow-spacing' aria-hidden='true' />
-            Portfolio &bull; 2026
+            Portfolio &bull; Anh Dung Le
           </p>
           <h1 id='my-title' className='my-title'>
-            <span> {siteConfig.firstName} </span>
+            <span> From theory </span>
             <span className='my-title-last'>
-              {lastName}
+              to production
               <span className='my-title-dot'>.</span>
             </span>
           </h1>
@@ -71,7 +70,7 @@ function HomePage() {
       
       <section className='section' id='tracks' aria-label='Tracks'>
         <SectionHead
-          eyebrow='03 Tracks'
+          eyebrow='Tracks'
           title='Three frameworks, one way of working'
           meta = {`Developing solutions for specified or diagnosed problems`}
         />

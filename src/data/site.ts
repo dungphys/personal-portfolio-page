@@ -6,7 +6,7 @@ export const siteConfig = {
     firstRole: "Software Engineering",
     secondRole: "Machine Learning/AI",
     thirdRole: "Data Science",
-    description: "Portfolio of Anh Dung Le - turning open questions into clear solutions.",
+    description: "I build software, models and analyses that turn open questions into clear answers.",
     email: "anh.d.le@outlook.com",
     location: "Finland",
     availability: "Open to projects & conversations - Open to work",
